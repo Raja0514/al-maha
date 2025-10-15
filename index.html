@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-blue-950 to-gray-800 text-gray-200 min-h-screen py-10">
+
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold text-center text-blue-400 mb-8">
+      AL MAHA MARBLE L.L.C
+    </h1>
+
+    <!-- Employee Form -->
+    <div class="bg-gray-800 rounded-lg p-6 mb-10 shadow-lg border border-gray-700">
+      <h2 class="text-xl font-semibold mb-4 text-blue-400">Add / Edit Employee</h2>
+      <form id="employeeForm" class="grid grid-cols-2 gap-4 ">
+        <input type="hidden" id="employeeId" />
+        <input type="text" id="name" placeholder="Full Name" class="p-2 bg-gray-700 text-gray-200 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500" required />
+        <input type="text" id="position" placeholder="Position" class="p-2 bg-gray-700 text-gray-200 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500" required />
+        <input type="number" id="salary" placeholder="Basic Pay" class="p-2 bg-gray-700 text-gray-200 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500" required />
+        <input type="number" id="allowance" placeholder="Allowance" class="p-2 bg-gray-700 text-gray-200 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500" required />
+        <input type="date" id="joinDate" class="p-2 bg-gray-700 text-gray-200 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 col-span-2" required />
+        <button type="submit" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md col-span-2">
+          Add Employee
+        </button>
+      </form>
+    </div>
+
+    <!-- Search, Sort and Export -->
+    <div class="flex flex-col sm:flex-row sm:justify-between gap-4 mb-6">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by Name or Position"
+        class="p-2 bg-gray-700 border border-gray-600 rounded-md w-full sm:w-1/2 focus:ring-2 focus:ring-blue-500"
+      />
+      <div class="flex gap-2">
+        <select id="sortSelect" class="p-2 bg-gray-700 border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500">
+          <option value="">Sort By</option>
+          <option value="name">Name (A-Z)</option>
+          <option value="salary">Salary (Low → High)</option>
+          <option value="joinDate">Join Date (Newest)</option>
+        </select>
+        <button id="exportPDF" class="bg-red-600 hover:bg-red-700 px-4 text-white rounded-md">PDF</button>
+        <button id="exportExcel" class="bg-green-600 hover:bg-green-700 px-4 text-white rounded-md">Excel</button>
+      </div>
+    </div>
+
+    <!-- Employee Table -->
+    <div class="bg-gray-800 rounded-lg p-6 shadow-lg border border-gray-700 overflow-x-auto">
+      <h2 class="text-xl font-semibold mb-4 text-blue-400">Employee List</h2>
+      <table class="min-w-full border border-gray-700 text-center">
+        <thead class="bg-gray-700 text-gray-300">
+          <tr>
+            <th class="border border-gray-700 px-4 py-2">#</th>
+            <th class="border border-gray-700 px-4 py-2">Name</th>
+            <th class="border border-gray-700 px-4 py-2">Position</th>
+            <th class="border border-gray-700 px-4 py-2">Basic Pay</th>
+            <th class="border border-gray-700 px-4 py-2">Allowance</th>
+            <th class="border border-gray-700 px-4 py-2">Join Date</th>
+            <th class="border border-gray-700 px-4 py-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTable" class="text-gray-200"></tbody>
+      </table>
+
+      <!-- Pagination -->
+      <div id="pagination" class="flex justify-center items-center gap-2 mt-6"></div>
+    </div>
+  </div>
+
+  <!-- Modal Popup -->
+  <div id="viewModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden">
+    <div class="bg-gray-800 text-gray-200 rounded-lg shadow-xl p-6 w-96 border border-gray-600">
+      <h3 class="text-xl font-semibold text-blue-400 mb-4">Employee Details</h3>
+      <div id="modalContent" class="space-y-2 text-sm"></div>
+      <div class="flex justify-end mt-4">
+        <button id="closeModal" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
